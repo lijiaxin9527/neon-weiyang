@@ -21,6 +21,8 @@ import {
   qualityIndex,
   riftTier,
 } from './data';
+import { GAME_VERSION } from './data';
+import type { SaveStorage } from '../platform/types';
 import type {
   ClassId,
   DungeonId,
@@ -35,8 +37,42 @@ import type {
   StatKey,
 } from './types';
 
-const SAVE_KEY = 'neon_weiyang_save_v1';
-const SAVE_VERSION = 1;
+export const SAVE_KEY = 'neon_weiyang_save_v1';
+export const SAVE_VERSION = 2;
+
+/** 由 main.ts 注入；未注入时退回 localStorage（Node 测试环境下是内存）。 */
+let saveStorage: SaveStorage | null = null;
+const memoryFallback = new Map<string, string>();
+
+export function setSaveStorage(storage: SaveStorage): void {
+  saveStorage = storage;
+}
+
+function store(): SaveStorage {
+  if (saveStorage) return saveStorage;
+  try {
+    const probe = '__neon_probe__';
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+    return {
+      durable: true,
+      read: (k) => localStorage.getItem(k),
+      write: (k, v) => localStorage.setItem(k, v),
+      remove: (k) => localStorage.removeItem(k),
+    };
+  } catch {
+    return {
+      durable: false,
+      read: (k) => memoryFallback.get(k) ?? null,
+      write: (k, v) => void memoryFallback.set(k, v),
+      remove: (k) => void memoryFallback.delete(k),
+    };
+  }
+}
+
+export function isStorageDurable(): boolean {
+  return store().durable;
+}
 
 let uidSeq = 0;
 
@@ -303,6 +339,7 @@ export function newSave(classId: ClassId): SaveData {
   const now = Date.now();
   return {
     version: SAVE_VERSION,
+    gameVersion: GAME_VERSION,
     classId,
     level: 1,
     exp: 0,
@@ -361,14 +398,37 @@ function sanitizeItem(raw: unknown): Item | null {
   };
 }
 
-function sanitizeSave(raw: unknown): SaveData | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const r = raw as Record<string, unknown>;
-  if (typeof r.version !== 'number' || r.version > SAVE_VERSION) return null;
+export type SaveLoadReason = 'ok' | 'fresh' | 'corrupt' | 'future' | 'migrated';
+
+/**
+ * 结构迁移：每次提升 SAVE_VERSION 都在这里补一段。
+ * 只做「旧字段 → 新字段」的转换，清洗交给 sanitizeSave。
+ */
+function migrateSave(raw: Record<string, unknown>): { data: Record<string, unknown>; migrated: boolean } {
+  let migrated = false;
+  let version = typeof raw.version === 'number' ? raw.version : 1;
+  if (version < 2) {
+    // v1 → v2：新增 gameVersion 字段，其余结构不变
+    raw.gameVersion = typeof raw.gameVersion === 'string' ? raw.gameVersion : '0.2.0';
+    version = 2;
+    migrated = true;
+  }
+  raw.version = version;
+  return { data: raw, migrated };
+}
+
+function sanitizeSave(raw: unknown): { save: SaveData | null; reason: SaveLoadReason; fromVersion?: number } {
+  if (!raw || typeof raw !== 'object') return { save: null, reason: 'corrupt' };
+  let r = raw as Record<string, unknown>;
+  const fromVersion = typeof r.version === 'number' ? r.version : 0;
+  if (typeof r.version !== 'number') return { save: null, reason: 'corrupt' };
+  if (r.version > SAVE_VERSION) return { save: null, reason: 'future', fromVersion };
+  const migratedResult = migrateSave(r);
+  r = migratedResult.data;
   const classId = (['cryo', 'blade', 'aegis'] as ClassId[]).includes(r.classId as ClassId)
     ? (r.classId as ClassId)
     : null;
-  if (!classId) return null;
+  if (!classId) return { save: null, reason: 'corrupt', fromVersion };
   const fresh = newSave(classId);
   const num = (v: unknown, fallback: number): number =>
     typeof v === 'number' && Number.isFinite(v) ? v : fallback;
@@ -395,7 +455,9 @@ function sanitizeSave(raw: unknown): SaveData | null {
   }
 
   return {
+    save: {
     version: SAVE_VERSION,
+    gameVersion: typeof r.gameVersion === 'string' ? r.gameVersion.slice(0, 16) : GAME_VERSION,
     classId,
     level: clamp(Math.floor(num(r.level, 1)), 1, MAX_LEVEL),
     exp: Math.max(0, Math.floor(num(r.exp, 0))),
@@ -434,37 +496,45 @@ function sanitizeSave(raw: unknown): SaveData | null {
     },
     createdAt: num(r.createdAt, fresh.createdAt),
     updatedAt: Date.now(),
+    },
+    reason: migratedResult.migrated ? 'migrated' : 'ok',
+    fromVersion,
   };
 }
 
-export function loadSave(): { save: SaveData | null; fresh: boolean } {
+export interface LoadResult {
+  save: SaveData | null;
+  fresh: boolean;
+  reason: SaveLoadReason;
+  fromVersion?: number;
+}
+
+export function loadSave(): LoadResult {
+  const storage = store();
+  const raw = storage.read(SAVE_KEY);
+  if (!raw) return { save: null, fresh: true, reason: 'fresh' };
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return { save: null, fresh: true };
-    const parsed = sanitizeSave(JSON.parse(raw));
-    if (!parsed) return { save: null, fresh: true };
-    return { save: parsed, fresh: false };
+    const result = sanitizeSave(JSON.parse(raw));
+    if (!result.save) return { save: null, fresh: true, reason: result.reason, fromVersion: result.fromVersion };
+    return { save: result.save, fresh: false, reason: result.reason, fromVersion: result.fromVersion };
   } catch {
-    return { save: null, fresh: true };
+    return { save: null, fresh: true, reason: 'corrupt' };
   }
 }
 
 export function saveGame(save: SaveData): void {
   try {
     save.updatedAt = Date.now();
-    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    store().write(SAVE_KEY, JSON.stringify(save));
   } catch (err) {
     console.warn('存档失败', err);
   }
 }
 
 export function clearSave(): void {
-  try {
-    localStorage.removeItem(SAVE_KEY);
-  } catch {
-    /* ignore */
-  }
+  store().remove(SAVE_KEY);
 }
+
 
 /* ------------------------------------------------------------------ */
 /* 背包 / 装备                                                         */
@@ -830,4 +900,68 @@ export function maxTierUnlocked(save: SaveData): number {
 
 export function riftTiers(): typeof RIFT_TIERS {
   return RIFT_TIERS;
+}
+
+/* ------------------------------------------------------------------ */
+/* 存档导出 / 导入（换文件、换设备、结构升级时的保底手段）              */
+/* ------------------------------------------------------------------ */
+
+const EXPORT_PREFIX = 'NEONWEIYANG2.';
+
+function toBase64(text: string): string {
+  if (typeof btoa === 'function') {
+    const bytes = new TextEncoder().encode(text);
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+  return (globalThis as { Buffer?: { from(s: string, enc: string): { toString(enc: string): string } } }).Buffer!.from(text, 'utf8').toString('base64');
+}
+
+function fromBase64(b64: string): string {
+  if (typeof atob === 'function') {
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  return (globalThis as { Buffer?: { from(s: string, enc: string): { toString(enc: string): string } } }).Buffer!.from(b64, 'base64').toString('utf8');
+}
+
+/** 把存档编码成可复制的文本（换行已去掉，方便粘贴到聊天窗口）。 */
+export function exportSaveText(save: SaveData): string {
+  const json = JSON.stringify(save);
+  const checksum = json.length.toString(36) + '-' + save.classId;
+  return EXPORT_PREFIX + toBase64(checksum + '|' + json);
+}
+
+export interface ImportResult {
+  ok: boolean;
+  save: SaveData | null;
+  reason?: 'format' | 'checksum' | 'future' | 'corrupt';
+}
+
+/** 解析导出的存档文本。会做长度校验、版本迁移与字段清洗。 */
+export function importSaveText(text: string): ImportResult {
+  const trimmed = text.trim().replace(/\s+/g, '');
+  if (!trimmed.startsWith(EXPORT_PREFIX)) return { ok: false, save: null, reason: 'format' };
+  try {
+    const decoded = fromBase64(trimmed.slice(EXPORT_PREFIX.length));
+    const sep = decoded.indexOf('|');
+    if (sep < 0) return { ok: false, save: null, reason: 'format' };
+    const checksum = decoded.slice(0, sep);
+    const json = decoded.slice(sep + 1);
+    const expect = json.length.toString(36) + '-' + (checksum.split('-')[1] ?? '');
+    if (checksum !== expect) return { ok: false, save: null, reason: 'checksum' };
+    const parsed = sanitizeSave(JSON.parse(json));
+    if (!parsed.save) {
+      return { ok: false, save: null, reason: parsed.reason === 'future' ? 'future' : 'corrupt' };
+    }
+    return { ok: true, save: parsed.save };
+  } catch {
+    return { ok: false, save: null, reason: 'format' };
+  }
 }

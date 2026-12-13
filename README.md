@@ -210,6 +210,8 @@ neon-weiyang/
 - 游戏没有外部图片/音频请求；字体使用系统中文字体回退栈。
 
 
+## v0.3 追加：平台层抽象、存档版本迁移、存档导出导入、Steam 外壳与构建流水线。
+
 ## v0.2 追加
 
 - 触屏摇杆固定在屏幕左下角，右侧为技能/普攻区。
@@ -217,3 +219,74 @@ neon-weiyang/
 - 普攻改为 **1A / 2A / 3A** 三段循环，近战与远程职业都有三种不同动作/弹道。
 - 新增全职业通用技能 **飞颅锁杀**（Lv.1，键位 4）：锁定最近敌人，把头丢出去造成伤害与眩晕，头颅自动飞回合体，回复生命并获得短暂增伤。
 - 锻刀改为锤击：锤子砸向铁砧装备，随后播放成功/失败动画与音效；+1～+5 必成，+6 后成功率下降。
+
+---
+
+## 架构：核心 / 平台层 / 外壳（v0.3）
+
+同一份游戏核心，两个出口。**网页版和 Steam 版共用全部玩法代码。**
+
+```
+src/
+  game/            核心：无 DOM，可在任何容器里跑
+    data.ts        数值表（含 GAME_VERSION）
+    state.ts       存档、掉落、强化、属性 + 存档迁移/导出
+    battle.ts      战斗状态机（零 DOM 引用）
+  view/
+    renderer.ts    Canvas 2D
+    ui.ts          DOM 界面
+    audio.ts       WebAudio
+  platform/        ← 唯一与运行环境相关的层
+    types.ts       Platform / SaveStorage 接口
+    web.ts         localStorage + 浏览器全屏
+    steam.ts       Electron 桥（窗口/文件/成就）
+    index.ts       createPlatform() 自动选择
+  main.ts          只依赖 Platform 接口
+shell/
+  electron/        Steam 外壳（main.js / preload.js）
+  steam/           SteamPipe 上传配置
+  package-desktop.mjs  打包脚本
+.github/workflows/build-windows.yml  Windows 构建流水线
+```
+
+### 两个版本怎么来的
+
+| | 网页版（在线 / QQ） | Steam 版 |
+|---|---|---|
+| 外壳 | `index.html` + Vite | Electron |
+| 存档 | `localStorage` | 用户目录 `save.json` + Steam Cloud |
+| 全屏 | 浏览器 Fullscreen API | 窗口全屏 |
+| 成就 | 空实现 | Steamworks |
+| 构建 | `npm run make:single` | `node shell/package-desktop.mjs` |
+
+平台判定只有一处（`src/platform/index.ts`）：检测到 `window.neonBridge` 就用 Steam 实现，否则用网页实现。
+
+### 存档版本与迁移
+
+- 存档结构版本 `SAVE_VERSION = 2`，并记录写入时的 `gameVersion`
+- `migrateSave()` 负责旧档升级（v1 → v2 已实现）
+- 来自更新版本的存档会被**拒绝并提示**，不会静默覆盖
+- 设置页提供 **导出存档 / 导入存档**（`NEONWEIYANG2.` 前缀 + 长度校验 + base64），换文件、换设备都能带走进度
+
+### Steam 版构建
+
+```bash
+npm run build                       # 出 dist/
+node shell/package-desktop.mjs      # 复制 dist 到 app/ 并调 electron-packager
+```
+
+本机是 arm64 Linux，没有 wine，Windows 包交给 GitHub Actions：
+
+```bash
+gh workflow run build-windows   # windows-latest 出 win32-x64 目录
+```
+
+上传 Steam 见 `shell/steam/README.md`（SteamPipe）。
+
+### 测试
+
+```bash
+npm test        # 13 项状态 + 9 项存档（迁移/导出/导入）+ 战斗连招与飞颅
+npm run sim     # 三职业无头战斗
+npm run balance # 满级裂隙难度
+```

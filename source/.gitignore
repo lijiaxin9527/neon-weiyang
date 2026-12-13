@@ -2,3 +2,8 @@ node_modules
 dist
 .tmp
 android
+shell/out
+shell/electron/app
+shell/electron/node_modules
+shell/steam/content
+shell/steam/output

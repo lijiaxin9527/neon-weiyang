@@ -8,7 +8,12 @@ import {
   addLoot,
   bossLootRolls,
   clearSave,
+  exportSaveText,
+  importSaveText,
+  isStorageDurable,
   loadSave,
+  SAVE_KEY,
+  setSaveStorage,
   mobCoreDrop,
   mobLootChance,
   newSave,
@@ -21,7 +26,8 @@ import {
   totalStats,
   itemDisplayName,
 } from './game/state';
-import { CLASSES, QUALITIES, SLOTS, riftTier } from './game/data';
+import { CLASSES, GAME_VERSION, QUALITIES, SLOTS, riftTier } from './game/data';
+import { createPlatform } from './platform';
 import type {
   ClassId,
   DungeonId,
@@ -31,13 +37,12 @@ import type {
   SaveData,
 } from './game/types';
 
+const platform = createPlatform();
+setSaveStorage(platform.storage);
+
 const params = new URLSearchParams(window.location.search);
 if (params.has('reset')) {
-  try {
-    localStorage.removeItem('neon_weiyang_save_v1');
-  } catch {
-    /* ignore */
-  }
+  platform.storage.remove(SAVE_KEY);
   try {
     window.history.replaceState(null, '', window.location.pathname);
   } catch {
@@ -45,15 +50,11 @@ if (params.has('reset')) {
   }
 }
 
-let storageWorks = true;
-try {
-  localStorage.setItem('__neon_storage_test__', '1');
-  localStorage.removeItem('__neon_storage_test__');
-} catch {
-  storageWorks = false;
-}
-
-const { save: loaded, fresh } = loadSave();
+const storageWorks = isStorageDurable();
+const loadResult = loadSave();
+const loaded = loadResult.save;
+const fresh = loadResult.fresh;
+const loadReason = loadResult.reason;
 let save: SaveData | null = loaded;
 let screen: 'select' | 'hub' | 'battle' = 'select';
 const sfx = new Sfx();
@@ -336,6 +337,8 @@ function handleKill(def: import('./game/types').EnemyDef, source: import('./game
     if (activeConfig) activeConfig.playerLevel = save.level;
     if (battle.cfg) battle.cfg.playerLevel = save.level;
     sfx.play('levelup');
+    if (save.level >= 20) platform.unlock('LEVEL_20');
+    if (save.level >= 45) platform.unlock('LEVEL_45');
     ui.toast('义体升级', `角色达到 Lv.${save.level} · 技能随等级增强`, '#ffe37a');
     ui.battleLog(`等级提升至 Lv.${save.level}。`, '#ffe37a');
     if (save.level === 10 || save.level === 20 || save.level === 30) {
@@ -371,6 +374,8 @@ function handleKill(def: import('./game/types').EnemyDef, source: import('./game
   }
 
   if (source === 'boss') {
+    platform.unlock(dungeon === 'd1' ? 'D1_BOSS' : 'RIFT_BOSS');
+    if (dungeon === 'rift' && tier >= 10) platform.unlock('RIFT_T10');
     const tickets = ticketsForBoss(dungeon, tier);
     save.tickets += tickets;
     run.tickets += tickets;
@@ -480,6 +485,33 @@ ui = new GameUI(root, {
     clearSave();
     window.location.reload();
   },
+  gameVersion: GAME_VERSION,
+  platformKind: platform.kind,
+  canQuit: platform.canQuit,
+  toggleFullscreen: () => {
+    platform.setFullscreen(!platform.isFullscreen());
+  },
+  isFullscreen: () => platform.isFullscreen(),
+  exportSaveText: () => (save ? exportSaveText(save) : ''),
+  importSaveText: (text: string) => {
+    const result = importSaveText(text);
+    if (!result.ok || !result.save) {
+      const map: Record<string, string> = {
+        format: '存档文本格式不对，请完整复制',
+        checksum: '存档文本不完整，可能被截断',
+        future: '这个存档来自更新版本的游戏',
+        corrupt: '存档内容已损坏',
+      };
+      return { ok: false, reason: map[result.reason ?? 'corrupt'] ?? '导入失败' };
+    }
+    save = result.save;
+    saveGame(save);
+    ui.setSave(save);
+    returnHub();
+    ui.toast('存档已导入', `Lv.${save.level} ${CLASSES[save.classId].name} · 信用点 ${save.credits}`, '#8fffe3');
+    return { ok: true };
+  },
+  quit: () => platform.quit(),
 });
 
 function chooseClass(id: ClassId): void {

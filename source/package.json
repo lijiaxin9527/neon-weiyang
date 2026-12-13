@@ -9,7 +9,7 @@
     "preview": "vite preview --port 5181 --strictPort",
     "typecheck": "tsc --noEmit",
     "make:single": "npm run build && node scripts/make-single.mjs",
-    "test": "mkdir -p .tmp && rolldown test/state.ts -o .tmp/state.mjs -f esm -p node && node .tmp/state.mjs",
+    "test": "mkdir -p .tmp && rolldown test/state.ts -o .tmp/state.mjs -f esm -p node && node .tmp/state.mjs && rolldown test/save.ts -o .tmp/save.mjs -f esm -p node && node .tmp/save.mjs && rolldown test/combat.ts -o .tmp/combat.mjs -f esm -p node && node .tmp/combat.mjs",
     "sim": "mkdir -p .tmp && rolldown test/sim.ts -o .tmp/sim.mjs -f esm -p node && node .tmp/sim.mjs",
     "balance": "mkdir -p .tmp && rolldown test/balance.ts -o .tmp/balance.mjs -f esm -p node && node .tmp/balance.mjs",
     "serve:release": "python3 -m http.server 5182 --directory release"

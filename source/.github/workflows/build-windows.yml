@@ -1,0 +1,38 @@
+name: build-windows
+
+# 在 windows 机器上产出可直接上传 Steam 的目录。
+# 本机是 arm64 Linux 容器，没有 wine，出 Windows 包交给 GitHub 托管的 windows runner。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 安装依赖
+        working-directory: .
+        run: |
+          npm ci
+          npm i -D @electron/packager
+
+      - name: 构建网页产物
+        run: npm run build
+
+      - name: 打包桌面版
+        run: node shell/package-desktop.mjs --platform=win32 --arch=x64
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-weiyang-win64
+          path: shell/out/**
+          if-no-files-found: error

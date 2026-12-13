@@ -10,6 +10,7 @@ import type {
   SkillDef,
 } from './types';
 
+export const GAME_VERSION = '0.3.0';
 export const MAX_LEVEL = 45;
 export const MAX_ENHANCE = 10;
 export const BAG_SIZE = 60;

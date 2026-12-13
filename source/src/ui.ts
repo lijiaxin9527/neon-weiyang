@@ -77,6 +77,17 @@ export interface UICallbacks {
   save: () => void;
   settingsChanged: () => void;
   resetSave: () => void;
+  /** 当前游戏版本，用于界面显示与存档提示 */
+  gameVersion: string;
+  platformKind: 'web' | 'steam';
+  canQuit: boolean;
+  toggleFullscreen: () => void;
+  isFullscreen: () => boolean;
+  /** 把当前存档编码成可复制文本 */
+  exportSaveText: () => string;
+  /** 解析并应用一段存档文本 */
+  importSaveText: (text: string) => { ok: boolean; reason?: string };
+  quit: () => void;
 }
 
 interface ForgeResult {
@@ -234,7 +245,7 @@ export class GameUI {
             <span class="brand-mark">未</span>
             <div><b>霓虹未央</b><small>NEON WEIYANG // 第七区</small></div>
           </div>
-          <div class="select-top-right">义体适配终端 <span>v0.1.0</span></div>
+          <div class="select-top-right">义体适配终端 <span>v${this.cb.gameVersion}</span></div>
         </header>
         <main class="select-main">
           <div class="select-copy">
@@ -1056,10 +1067,23 @@ export class GameUI {
         <h2>系统设置</h2>
         <div class="settings-list">${rows}</div>
         <div class="settings-info">
-          <div><span>存档</span><b>本地浏览器 · 自动保存</b></div>
+          <div><span>存档</span><b>${this.cb.platformKind === 'steam' ? '本地文件 · Steam Cloud' : '浏览器本地 · 自动保存'}</b></div>
           <div><span>职业</span><b>${CLASSES[save.classId].name}</b></div>
-          <div><span>版本</span><b>0.1.0 · 双副本</b></div>
+          <div><span>版本</span><b>${this.cb.gameVersion} · 双副本</b></div>
         </div>
+        <div class="setting-row">
+          <div><b>显示模式</b><small>全屏可以获得更大的战斗视野</small></div>
+          <button class="btn btn-ghost mini-wide" data-action="fullscreen">${this.cb.isFullscreen() ? '退出全屏' : '进入全屏'}</button>
+        </div>
+        <div class="setting-row">
+          <div><b>存档备份</b><small>导出成一段文本，换设备 / 换文件都能恢复</small></div>
+          <button class="btn btn-cyan mini-wide" data-action="export-save">导出存档</button>
+        </div>
+        <div class="setting-row">
+          <div><b>导入存档</b><small>粘贴之前导出的文本，覆盖当前进度</small></div>
+          <button class="btn btn-ghost mini-wide" data-action="import-save">导入存档</button>
+        </div>
+        ${this.cb.canQuit ? `<div class="setting-row"><div><b>退出游戏</b><small>保存后关闭程序</small></div><button class="btn btn-ghost mini-wide" data-action="quit">退出</button></div>` : ''}
         <div class="danger-zone">
           <div><b>重置存档</b><small>清空角色、装备、进度与设置。不可恢复。</small></div>
           <button class="btn btn-danger" data-action="reset">${this.resetArmed ? '再次点击确认清空' : '清空存档'}</button>
@@ -1077,6 +1101,20 @@ export class GameUI {
         this.openSettings();
       });
     });
+    this.modalRoot.querySelector<HTMLElement>('[data-action="fullscreen"]')?.addEventListener('click', () => {
+      this.cb.toggleFullscreen();
+      window.setTimeout(() => this.openSettings(this.settingsFromPause), 120);
+    });
+    this.modalRoot.querySelector<HTMLElement>('[data-action="export-save"]')?.addEventListener('click', () => {
+      this.openSaveTransfer('export');
+    });
+    this.modalRoot.querySelector<HTMLElement>('[data-action="import-save"]')?.addEventListener('click', () => {
+      this.openSaveTransfer('import');
+    });
+    this.modalRoot.querySelector<HTMLElement>('[data-action="quit"]')?.addEventListener('click', () => {
+      this.cb.save();
+      this.cb.quit();
+    });
     this.modalRoot.querySelector<HTMLElement>('[data-action="reset"]')?.addEventListener('click', () => {
       if (!this.resetArmed) {
         this.resetArmed = true;
@@ -1092,6 +1130,74 @@ export class GameUI {
       this.settingsFromPause = false;
       this.closeModal();
       if (fromPause) this.showPause();
+    });
+  }
+
+  /** 存档导出 / 导入面板 */
+  openSaveTransfer(mode: 'export' | 'import'): void {
+    const fromPause = this.settingsFromPause;
+    if (mode === 'export') {
+      const text = this.cb.exportSaveText();
+      this.openModal(`
+        <div class="modal save-modal">
+          <button class="modal-close" data-action="close">×</button>
+          <div class="modal-kicker">SAVE // 存档导出</div>
+          <h2>你的存档</h2>
+          <p>把下面整段文字复制保存好。换设备、换文件、清缓存后都能用它恢复进度。</p>
+          <textarea id="save-text" class="save-text" readonly>${text}</textarea>
+          <div class="save-actions">
+            <button class="btn btn-primary" data-action="copy-save">复制到剪贴板</button>
+            <button class="btn btn-ghost" data-action="back">返回设置</button>
+          </div>
+          <div class="modal-note">这段文本包含你全部的装备、等级与进度，不要发给你不信任的人。</div>
+        </div>`);
+      const area = this.modalRoot.querySelector<HTMLTextAreaElement>('#save-text');
+      this.modalRoot.querySelector<HTMLElement>('[data-action="copy-save"]')?.addEventListener('click', () => {
+        const value = area?.value ?? '';
+        const done = () => this.toast('已复制', '存档文本已复制到剪贴板', '#8fffe3');
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(value).then(done).catch(() => {
+            area?.select();
+            document.execCommand('copy');
+            done();
+          });
+        } else {
+          area?.select();
+          document.execCommand('copy');
+          done();
+        }
+      });
+    } else {
+      this.openModal(`
+        <div class="modal save-modal">
+          <button class="modal-close" data-action="close">×</button>
+          <div class="modal-kicker">SAVE // 存档导入</div>
+          <h2>导入存档</h2>
+          <p>粘贴之前导出的那段文字，确认后会覆盖当前进度。</p>
+          <textarea id="save-text" class="save-text" placeholder="NEONWEIYANG2...."></textarea>
+          <div class="save-actions">
+            <button class="btn btn-primary" data-action="apply-save">覆盖并导入</button>
+            <button class="btn btn-ghost" data-action="back">返回设置</button>
+          </div>
+          <div class="modal-note">导入前建议先导出当前存档做备份，导入不可撤销。</div>
+        </div>`);
+      const area = this.modalRoot.querySelector<HTMLTextAreaElement>('#save-text');
+      this.modalRoot.querySelector<HTMLElement>('[data-action="apply-save"]')?.addEventListener('click', () => {
+        const text = area?.value ?? '';
+        if (!text.trim()) {
+          this.toast('没有内容', '请先粘贴存档文本', '#ff6b7f');
+          return;
+        }
+        const res = this.cb.importSaveText(text);
+        if (!res.ok) {
+          this.toast('导入失败', res.reason ?? '存档无法识别', '#ff6b7f');
+          return;
+        }
+        // importSaveText 内部已重建存档并回到主城
+      });
+    }
+    this.modalRoot.querySelector<HTMLElement>('[data-action="back"]')?.addEventListener('click', () => {
+      this.openSettings(fromPause);
     });
   }
 

@@ -197,7 +197,10 @@ export interface Potions {
 }
 
 export interface SaveData {
+  /** 存档结构版本，用于迁移 */
   version: number;
+  /** 写入该存档时的游戏版本，用于提示与调试 */
+  gameVersion: string;
   classId: ClassId;
   level: number;
   exp: number;

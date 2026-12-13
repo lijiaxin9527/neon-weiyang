@@ -1,0 +1,20 @@
+{
+  "name": "neon-weiyang",
+  "productName": "霓虹未央",
+  "version": "0.3.0",
+  "description": "霓虹未央 · 卡通赛博朋克 2.5D 刷宝 ARPG",
+  "main": "main.js",
+  "author": "lijiaxin9527",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:nosteam": "NEON_NO_STEAM=1 electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "optionalDependencies": {
+    "steamworks.js": "^0.4.0"
+  }
+}
