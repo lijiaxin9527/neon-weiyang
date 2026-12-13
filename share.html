@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>把《霓虹未央》发给朋友</title>
+<style>
+  :root{--bg:#05040b;--cy:#63e9ff;--pk:#ff5fa8;--gd:#ffd36b;--tx:#e8f2ff;--dim:#8496ad}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 70% 10%,rgba(255,95,168,.14),transparent 48%),radial-gradient(ellipse at 20% 80%,rgba(60,200,255,.12),transparent 52%),#05040b;color:var(--tx);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  body{padding:22px 16px 40px;display:flex;justify-content:center}
+  .wrap{width:min(760px,100%)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;color:#70849b;font-size:11px;font-family:monospace;letter-spacing:.08em}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(99,233,255,.55);background:rgba(99,233,255,.08);color:#d9fdff;font-size:22px;font-weight:900;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:0 0 22px rgba(80,230,255,.2)}
+  .brand b{display:block;font-size:15px;letter-spacing:.14em;color:#e8f2ff}
+  .brand small{display:block;font-size:9px;color:#6d8198;margin-top:2px}
+  .hero{margin:18px 0 24px}
+  .hero .eyebrow{color:var(--cy);font-family:monospace;font-size:10px;letter-spacing:.22em}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 0;letter-spacing:-.02em}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#7df0ff,#b78cff 52%,#ff75b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:#91a4ba;font-size:13px;line-height:1.9;max-width:600px;margin-top:14px}
+  .card{border:1px solid rgba(99,233,255,.18);background:linear-gradient(160deg,rgba(14,12,28,.94),rgba(6,5,14,.96));clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);padding:20px;margin-top:16px}
+  .card h2{font-size:18px;margin:0 0 6px}
+  .card p{color:#7f93aa;font-size:12px;line-height:1.8;margin:0}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border:1px solid rgba(130,210,240,.22);background:rgba(255,255,255,.02);color:#dff4ff;text-decoration:none;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);transition:.18s ease}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(99,233,255,.6);background:rgba(80,220,255,.08)}
+  .btn b{font-size:14px}
+  .btn small{font-size:10px;color:#7f93aa}
+  .btn.primary{border-color:rgba(255,95,168,.55);background:linear-gradient(110deg,rgba(70,190,255,.28),rgba(220,50,150,.25));box-shadow:0 0 30px rgba(255,80,170,.12)}
+  .btn.primary b{color:#fff}
+  .btn.primary small{color:#ffd3e5}
+  .step{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(130,190,230,.1)}
+  .step:last-child{border-bottom:0}
+  .num{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border:1px solid rgba(99,233,255,.35);border-radius:50%;color:var(--cy);font-size:10px;font-family:monospace}
+  .step b{display:block;font-size:12px;color:#d5e8f8;margin-bottom:2px}
+  .step span{font-size:11px;color:#7d91a8;line-height:1.7}
+  .note{margin-top:14px;padding:10px 12px;border-left:2px solid rgba(255,211,107,.5);background:rgba(255,211,107,.04);color:#a4967e;font-size:11px;line-height:1.75}
+  .note b{color:var(--gd)}
+  .copy{display:flex;gap:8px;margin-top:16px}
+  .copy textarea{flex:1;height:76px;resize:none;background:rgba(0,0,0,.3);border:1px solid rgba(130,200,240,.15);color:#a9c0d4;font:11px/1.7 "Noto Sans SC",sans-serif;padding:9px;border-radius:0}
+  .copy button{border:1px solid rgba(99,233,255,.35);background:rgba(60,200,240,.08);color:#bff6ff;padding:0 14px;font-size:11px;cursor:pointer}
+  .foot{margin-top:18px;color:#4f6278;font-size:9px;font-family:monospace;letter-spacing:.04em;text-align:center}
+  @media(max-width:560px){.actions{grid-template-columns:1fr}.top{align-items:flex-start}.copy{flex-direction:column}.copy button{height:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">未</span><div><b>霓虹未央</b><small>NEON WEIYANG // 分享</small></div></div>
+    <span>QQ / 微信文件发送</span>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow">SEND TO A FRIEND</span>
+    <h1>把这个<br><em>赛博朋克刷宝游戏</em><br>发给朋友</h1>
+    <p class="lead">整款游戏是一个可离线打开的 HTML 文件，不需要安装、不需要服务器。下载后通过 QQ 发文件即可；朋友双击或选择“用浏览器打开”就能玩。</p>
+  </div>
+
+  <div class="card">
+    <h2>① 先下载文件</h2>
+    <p>推荐直接发 HTML；如果 QQ 拦截或预览 HTML，就发 ZIP 压缩包，解压后打开里面的 HTML。</p>
+    <div class="actions">
+      <a class="btn primary" href="./neon-weiyang.html" download="霓虹未央.html">
+        <b>下载单文件 HTML</b>
+        <small>推荐 · 约 238 KB · 双击即玩</small>
+      </a>
+      <a class="btn" href="./neon-weiyang-qq.zip" download="霓虹未央-QQ发送版.zip">
+        <b>下载 QQ 发送版 ZIP</b>
+        <small>备选 · 约 78 KB · 含打开说明</small>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>② 用 QQ 发送</h2>
+    <div class="step"><span class="num">1</span><div><b>在手机上：打开 QQ 聊天 → 点“+” → 文件</b><span>路径选“手机存储 / 下载”，找到刚下载的「霓虹未央.html」或 ZIP。</span></div></div>
+    <div class="step"><span class="num">2</span><div><b>在电脑上：直接把文件拖进 QQ 聊天窗口</b><span>朋友收到后双击 HTML，默认浏览器即可打开。</span></div></div>
+    <div class="step"><span class="num">3</span><div><b>朋友打开时如果 QQ 进入预览：选“用其他应用打开” → Chrome / Edge / Safari</b><span>这是浏览器游戏，必须在浏览器里运行；QQ 内置预览不执行游戏脚本。</span></div></div>
+    <div class="step"><span class="num">4</span><div><b>平板建议横屏</b><span>左下摇杆移动，右下普攻、闪避与技能。电脑用 WASD + 鼠标。</span></div></div>
+    <div class="note"><b>存档说明：</b>进度保存在“朋友自己的浏览器”里，不会和你的存档互通。换浏览器、清站点数据或换设备会重新开始。</div>
+    <div class="note"><b>下载没反应？</b>长按“下载单文件 HTML”按钮 → 选择“下载链接”或“在浏览器打开”；电脑端可右键 → 链接另存为。</div>
+  </div>
+
+  <div class="card">
+    <h2>③ 附带一句发送文案</h2>
+    <p>可以直接复制下面这段，和文件一起发给朋友：</p>
+    <div class="copy">
+      <textarea id="msg" readonly>给你一个赛博朋克刷宝小游戏《霓虹未央》。单文件网页，双击打开或用浏览器打开就能玩，不用安装。电脑用 WASD + 鼠标，平板可以触屏，建议横屏。里面有双副本、十层裂隙、三职业和装备强化。</textarea>
+      <button id="copyBtn">复制文案</button>
+    </div>
+  </div>
+
+  <div class="foot">NEON WEIYANG · v0.1.0 · 分享页</div>
+</div>
+<script>
+  var btn = document.getElementById('copyBtn');
+  var msg = document.getElementById('msg');
+  btn.addEventListener('click', function () {
+    msg.select();
+    msg.setSelectionRange(0, 99999);
+    var done = function () {
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制文案'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg.value).then(done).catch(function () { document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy');
+      done();
+    }
+  });
+</script>
+</body>
+</html>
