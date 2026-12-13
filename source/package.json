@@ -1,0 +1,21 @@
+{
+  "name": "neon-weiyang",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5181 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5181 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "make:single": "npm run build && node scripts/make-single.mjs",
+    "test": "mkdir -p .tmp && rolldown test/state.ts -o .tmp/state.mjs -f esm -p node && node .tmp/state.mjs",
+    "sim": "mkdir -p .tmp && rolldown test/sim.ts -o .tmp/sim.mjs -f esm -p node && node .tmp/sim.mjs",
+    "balance": "mkdir -p .tmp && rolldown test/balance.ts -o .tmp/balance.mjs -f esm -p node && node .tmp/balance.mjs",
+    "serve:release": "python3 -m http.server 5182 --directory release"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
