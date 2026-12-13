@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>满级存档 · 霓虹未央</title>
+<style>
+  :root{--cy:#63e9ff;--pk:#ff5fa8;--gd:#ffd36b;--tx:#e8f2ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;padding:22px 16px 40px;background:radial-gradient(ellipse at 70% 0%,rgba(255,95,168,.14),transparent 48%),radial-gradient(ellipse at 15% 90%,rgba(60,200,255,.12),transparent 50%),#05040b;color:var(--tx);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{width:min(680px,100%);margin:0 auto}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(99,233,255,.55);background:rgba(99,233,255,.08);color:#d9fdff;font-size:24px;font-weight:900;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .head b{display:block;font-size:17px;letter-spacing:.14em}
+  .head small{display:block;font-size:9px;color:#6d8198;margin-top:2px;font-family:monospace}
+  h1{font-size:clamp(26px,6vw,38px);margin:6px 0 10px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#7df0ff,#b78cff 52%,#ff75b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{color:#8ea2b8;font-size:13px;line-height:1.85;margin:0}
+  .card{margin-top:16px;padding:18px;border:1px solid rgba(99,233,255,.18);background:linear-gradient(160deg,rgba(14,12,28,.94),rgba(6,5,14,.96));clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+  .card h2{font-size:16px;margin:0 0 8px}
+  .gear{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .gear div{padding:7px 9px;border:1px solid rgba(120,200,240,.12);background:rgba(255,255,255,.02);font-size:11px;color:#9db4c9}
+  .gear b{display:block;color:#ffd36b;font-size:12px;margin-bottom:2px}
+  .btn{display:block;width:100%;margin-top:12px;padding:14px;text-align:center;border:1px solid rgba(255,95,168,.55);background:linear-gradient(110deg,rgba(70,190,255,.28),rgba(220,50,150,.25));color:#fff;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+  .btn.ghost{border-color:rgba(130,210,240,.25);background:rgba(255,255,255,.02);color:#cfe6f6;font-size:13px;font-weight:500}
+  .warn{margin-top:12px;padding:10px 12px;border-left:2px solid rgba(255,211,107,.6);background:rgba(255,211,107,.05);color:#b9a783;font-size:11px;line-height:1.75}
+  .warn b{color:var(--gd)}
+  .ok{margin-top:12px;padding:10px 12px;border-left:2px solid rgba(125,255,225,.6);background:rgba(125,255,225,.05);color:#9fd8c8;font-size:11px;line-height:1.75}
+  textarea{width:100%;height:110px;margin-top:10px;padding:9px;border:1px solid rgba(120,200,240,.18);background:rgba(0,0,0,.35);color:#a9c6dd;font:10px/1.6 monospace;word-break:break-all;resize:vertical}
+  .foot{margin-top:18px;color:#4f6278;font-size:9px;text-align:center;font-family:monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><span class="mark">未</span><div><b>霓虹未央</b><small>MAX SAVE // v0.3</small></div></div>
+
+  <h1>满级存档<br><em>Lv.45 · 全技能</em></h1>
+  <p>等级 45、六个部位全部 +10、裂隙十层已解锁、通行证和材料管够。用来试全部 7 个技能的。
+
+  <div class="card">
+    <h2>这份存档里有什么</h2>
+    <div class="gear">
+      <div><b>武器</b>未央·终焉 · 仙品 +10</div>
+      <div><b>头部</b>神谕·全息冠 · 神品 +10</div>
+      <div><b>躯干</b>神铸·龙鳞甲 · 神品 +10</div>
+      <div><b>手部</b>神铸·雷狱臂 · 神品 +10</div>
+      <div><b>足部</b>神铸·踏空履 · 神品 +10</div>
+      <div><b>饰品</b>神铸·命轮 · 神品 +10</div>
+    </div>
+    <p style="margin-top:10px">另外：30 张通行证、999 强化核心、9 瓶修复剂、5 支超频剂、5 个保险栓、背包 12 件史诗~仙品装备。</p>
+  </div>
+
+  <div class="card">
+    <h2>① 一键写入（推荐）</h2>
+    <p>点下面的按钮会把存档直接写进这个网站，然后跳回游戏。**会覆盖你当前的进度**。</p>
+    <button class="btn" id="apply">写入满级存档并开始游戏</button>
+    <div class="warn"><b>先备份！</b>如果现在的进度还想留着，先回游戏 → 设置 → 导出存档，把那段文本存下来。</div>
+    <div class="ok" id="status" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>② 或者复制文本，自己导入</h2>
+    <p>适合在别的设备 / 单文件版上用：游戏里 设置 → 导入存档 → 粘贴。</p>
+    <textarea id="txt" readonly>NEONWEIYANG2.M2J0LWJsYWRlfHsidmVyc2lvbiI6MiwiZ2FtZVZlcnNpb24iOiIwLjMuMCIsImNsYXNzSWQiOiJibGFkZSIsImxldmVsIjo0NSwiZXhwIjowLCJjcmVkaXRzIjo5OTk5OSwiY29yZXMiOjk5OSwidGlja2V0cyI6MzAsInJldml2ZUNvaW5zIjo1LCJwcm90ZWN0aW9uIjo1LCJwb3Rpb25zIjp7ImhlYWwiOjksIm92ZXJjbG9jayI6NX0sImVxdWlwcGVkIjp7IndlYXBvbiI6eyJ1aWQiOiJud19teGxrZm9lZl8zXzJ2czYiLCJzbG90Ijoid2VhcG9uIiwicXVhbGl0eSI6ImltbW9ydGFsIiwiaWx2bCI6NDUsImVuaGFuY2UiOjEwLCJwcmVmaXgiOiLmnKrlpK4iLCJzdGF0cyI6eyJhdGsiOjI3OCwic3RyIjo5OSwiY3JpdCI6MC4xMTM3LCJhc3BkIjowLjE4MzQsImludCI6NzQsImNyaXREbWciOjAuNDY0OH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY3OX0sImhlYWQiOnsidWlkIjoibndfbXhsa2ZvZWdfNV80Nzd0Iiwic2xvdCI6ImhlYWQiLCJxdWFsaXR5IjoibXl0aGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjEwLCJwcmVmaXgiOiLnpZ7pk7giLCJzdGF0cyI6eyJwZGVmIjo2OCwibWRlZiI6OTUsImludCI6OTgsImNhc3RTcGQiOjAuMTc5Miwic3RyIjo0NH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0sImNoZXN0Ijp7InVpZCI6Im53X214bGtmb2VnX2tfYWNsaSIsInNsb3QiOiJjaGVzdCIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MTAsInByZWZpeCI6IuelnumTuCIsInN0YXRzIjp7ImhwIjoxMzQ2LCJwZGVmIjoxOTEsIm1kZWYiOjEwMCwic3RyIjozMn0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0sImhhbmRzIjp7InVpZCI6Im53X214bGtmb2VnX3hfZWhhYiIsInNsb3QiOiJoYW5kcyIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MTAsInByZWZpeCI6IuelnumTuCIsInN0YXRzIjp7ImFzcGQiOjAuMzY2LCJjcml0IjowLjEyMzksInN0ciI6OTgsImludCI6NjF9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LCJmZWV0Ijp7InVpZCI6Im53X214bGtmb2VnX3lfcHZzciIsInNsb3QiOiJmZWV0IiwicXVhbGl0eSI6Im15dGhpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoxMCwicHJlZml4Ijoi5aSp56m5Iiwic3RhdHMiOnsibW92ZVNwZCI6MC4xNDg1LCJwZGVmIjoxNDgsIm1kZWYiOjExMywiY3JpdCI6MC4wNjk0LCJhc3BkIjowLjA5NTZ9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LCJhY2Nlc3NvcnkiOnsidWlkIjoibndfbXhsa2ZvZWdfMTJfejJ6dSIsInNsb3QiOiJhY2Nlc3NvcnkiLCJxdWFsaXR5IjoibXl0aGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjEwLCJwcmVmaXgiOiLpm7blvI8iLCJzdGF0cyI6eyJjcml0IjowLjA4NzcsImNyaXREbWciOjAuNDI2MiwiY2FzdFNwZCI6MC4zODM4MDAwMDAwMDAwMDAwMywic3RyIjo3MiwiZG1nUGN0IjowLjE3MjcsImludCI6NjB9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9fSwiYmFnIjpbeyJ1aWQiOiJud19teGxrZm9lZ18xM19hazFiIiwic2xvdCI6ImhlYWQiLCJxdWFsaXR5IjoiZXBpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoxLCJwcmVmaXgiOiLmlq3nvaoiLCJzdGF0cyI6eyJwZGVmIjo0OSwibWRlZiI6ODUsImludCI6NjYsInN0ciI6MzB9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMTRfcGRqOCIsInNsb3QiOiJhY2Nlc3NvcnkiLCJxdWFsaXR5IjoibXl0aGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjIsInByZWZpeCI6IuWkqeepuSIsInN0YXRzIjp7ImNyaXQiOjAuMTg3NiwiY3JpdERtZyI6MC4yNzA5LCJjYXN0U3BkIjowLjM2NTE5OTk5OTk5OTk5OTk3LCJkbWdQY3QiOjAuMTI0OCwic3RyIjoyOH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xNV9pMm9wIiwic2xvdCI6ImZlZXQiLCJxdWFsaXR5IjoiaW1tb3J0YWwiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MywicHJlZml4Ijoi5pyq5aSuIiwic3RhdHMiOnsibW92ZVNwZCI6MC4zNTg5LCJwZGVmIjoxNDAsIm1kZWYiOjE1OSwiYXNwZCI6MC4xNTE0LCJjcml0IjowLjAzOTV9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMTZfMmZlMiIsInNsb3QiOiJhY2Nlc3NvcnkiLCJxdWFsaXR5IjoiZXBpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjo0LCJwcmVmaXgiOiLnhJrln44iLCJzdGF0cyI6eyJjcml0IjowLjE5NDgsImNyaXREbWciOjAuMjI0NCwiY2FzdFNwZCI6MC4xMTg0LCJpbnQiOjQyLCJkbWdQY3QiOjAuMTI2Nn0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xN192ZnU4Iiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6NSwicHJlZml4Ijoi56We6ZO4Iiwic3RhdHMiOnsiY3JpdCI6MC4yMDk2LCJjcml0RG1nIjowLjgzMDIsImNhc3RTcGQiOjAuMzYxNywiaW50Ijo1Nn0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xOF8xamZjIiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJpbW1vcnRhbCIsImlsdmwiOjQ1LCJlbmhhbmNlIjo2LCJwcmVmaXgiOiLmsLjmgZIiLCJzdGF0cyI6eyJjcml0IjowLjIxMjEsImNyaXREbWciOjAuOTc4ODAwMDAwMDAwMDAwMSwiY2FzdFNwZCI6MC40ODA5LCJpbnQiOjc2LCJzdHIiOjY1fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzE5X3Fwa2kiLCJzbG90Ijoid2VhcG9uIiwicXVhbGl0eSI6ImVwaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6NywicHJlZml4Ijoi6LWk6ZyEIiwic3RhdHMiOnsiYXRrIjoxNjQsInN0ciI6NjMsImFzcGQiOjAuMDgyLCJjcml0IjowLjAzNTR9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMWFfcWQ3cyIsInNsb3QiOiJhY2Nlc3NvcnkiLCJxdWFsaXR5IjoibXl0aGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjgsInByZWZpeCI6Ium7hOaYjyIsInN0YXRzIjp7ImNyaXQiOjAuMjQ3MTAwMDAwMDAwMDAwMDEsImNyaXREbWciOjAuMjgxMywiY2FzdFNwZCI6MC4zMzAyLCJkbWdQY3QiOjAuMTI3LCJpbnQiOjMwfSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzFiX3Rsb28iLCJzbG90Ijoid2VhcG9uIiwicXVhbGl0eSI6ImltbW9ydGFsIiwiaWx2bCI6NDUsImVuaGFuY2UiOjksInByZWZpeCI6IuawuOaBkiIsInN0YXRzIjp7ImF0ayI6MzA4LCJzdHIiOjEzMSwiaW50Ijo4MSwiY3JpdCI6MC4xMjI3LCJhc3BkIjowLjEwMjcsImNyaXREbWciOjAuMzcyOH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xY19pZ203Iiwic2xvdCI6ImhhbmRzIiwicXVhbGl0eSI6ImVwaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MSwicHJlZml4Ijoi6LWk6ZyEIiwic3RhdHMiOnsiYXNwZCI6MC4zMTEsImNyaXQiOjAuMTQxOSwic3RyIjoyOCwiaW50IjoyOX0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xZF9wa211Iiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MiwicHJlZml4Ijoi5aSp56m5Iiwic3RhdHMiOnsiY3JpdCI6MC4yNDU5LCJjcml0RG1nIjowLjQzNDEsImNhc3RTcGQiOjAuMzYwOCwiaW50Ijo1OSwiZG1nUGN0IjowLjE3OTN9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMWVfejRqdSIsInNsb3QiOiJhY2Nlc3NvcnkiLCJxdWFsaXR5IjoiaW1tb3J0YWwiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MywicHJlZml4Ijoi5rC45oGSIiwic3RhdHMiOnsiY3JpdCI6MC4xNzc0LCJjcml0RG1nIjoxLjE2NjMwMDAwMDAwMDAwMDEsImNhc3RTcGQiOjAuMzM0MiwiaW50IjozMywiZG1nUGN0IjowLjE5OX0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH1dLCJwcm9ncmVzcyI6eyJkMUNsZWFycyI6MTIsInJpZnRDbGVhcnMiOjgsIm1heFRpZXJVbmxvY2tlZCI6MTAsImhpZ2hlc3RUaWVyQ2xlYXJlZCI6MTB9LCJyZWNvcmRzIjp7InJ1bnMiOjQwLCJjbGVhcnMiOjI4LCJib3NzS2lsbHMiOjI4LCJraWxscyI6NjAwLCJwbGF5VGltZU1zIjozNjAwMDAwLCJkMUJlc3RNcyI6NDIwMDAsImJlc3RUaW1lcyI6eyJyaWZ0XzEiOjYxMDAwLCJyaWZ0XzUiOjg4MDAwLCJyaWZ0XzEwIjoxMzIwMDB9fSwic2V0dGluZ3MiOnsic2Z4Ijp0cnVlLCJtdXNpYyI6dHJ1ZSwiZGFtYWdlTnVtYmVycyI6dHJ1ZSwiYXV0b1NhbHZhZ2UiOmZhbHNlLCJ0b3VjaENvbnRyb2xzIjp0cnVlfSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjc5LCJ1cGRhdGVkQXQiOjE3OTcxNDk1NDA2Nzl9</textarea>
+    <button class="btn ghost" id="copy">复制存档文本</button>
+  </div>
+
+  <div class="foot">MAX SAVE · Lv.45 · 7 SKILLS</div>
+</div>
+<script>
+const SAVE_KEY = 'neon_weiyang_save_v1';
+const RAW = atob('eyJ2ZXJzaW9uIjoyLCJnYW1lVmVyc2lvbiI6IjAuMy4wIiwiY2xhc3NJZCI6ImJsYWRlIiwibGV2ZWwiOjQ1LCJleHAiOjAsImNyZWRpdHMiOjk5OTk5LCJjb3JlcyI6OTk5LCJ0aWNrZXRzIjozMCwicmV2aXZlQ29pbnMiOjUsInByb3RlY3Rpb24iOjUsInBvdGlvbnMiOnsiaGVhbCI6OSwib3ZlcmNsb2NrIjo1fSwiZXF1aXBwZWQiOnsid2VhcG9uIjp7InVpZCI6Im53X214bGtmb2VmXzNfMnZzNiIsInNsb3QiOiJ3ZWFwb24iLCJxdWFsaXR5IjoiaW1tb3J0YWwiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MTAsInByZWZpeCI6IuacquWkriIsInN0YXRzIjp7ImF0ayI6Mjc4LCJzdHIiOjk5LCJjcml0IjowLjExMzcsImFzcGQiOjAuMTgzNCwiaW50Ijo3NCwiY3JpdERtZyI6MC40NjQ4fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjc5fSwiaGVhZCI6eyJ1aWQiOiJud19teGxrZm9lZ181XzQ3N3QiLCJzbG90IjoiaGVhZCIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MTAsInByZWZpeCI6IuelnumTuCIsInN0YXRzIjp7InBkZWYiOjY4LCJtZGVmIjo5NSwiaW50Ijo5OCwiY2FzdFNwZCI6MC4xNzkyLCJzdHIiOjQ0fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSwiY2hlc3QiOnsidWlkIjoibndfbXhsa2ZvZWdfa19hY2xpIiwic2xvdCI6ImNoZXN0IiwicXVhbGl0eSI6Im15dGhpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoxMCwicHJlZml4Ijoi56We6ZO4Iiwic3RhdHMiOnsiaHAiOjEzNDYsInBkZWYiOjE5MSwibWRlZiI6MTAwLCJzdHIiOjMyfSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSwiaGFuZHMiOnsidWlkIjoibndfbXhsa2ZvZWdfeF9laGFiIiwic2xvdCI6ImhhbmRzIiwicXVhbGl0eSI6Im15dGhpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoxMCwicHJlZml4Ijoi56We6ZO4Iiwic3RhdHMiOnsiYXNwZCI6MC4zNjYsImNyaXQiOjAuMTIzOSwic3RyIjo5OCwiaW50Ijo2MX0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0sImZlZXQiOnsidWlkIjoibndfbXhsa2ZvZWdfeV9wdnNyIiwic2xvdCI6ImZlZXQiLCJxdWFsaXR5IjoibXl0aGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjEwLCJwcmVmaXgiOiLlpKnnqbkiLCJzdGF0cyI6eyJtb3ZlU3BkIjowLjE0ODUsInBkZWYiOjE0OCwibWRlZiI6MTEzLCJjcml0IjowLjA2OTQsImFzcGQiOjAuMDk1Nn0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0sImFjY2Vzc29yeSI6eyJ1aWQiOiJud19teGxrZm9lZ18xMl96Mnp1Iiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MTAsInByZWZpeCI6IumbtuW8jyIsInN0YXRzIjp7ImNyaXQiOjAuMDg3NywiY3JpdERtZyI6MC40MjYyLCJjYXN0U3BkIjowLjM4MzgwMDAwMDAwMDAwMDAzLCJzdHIiOjcyLCJkbWdQY3QiOjAuMTcyNywiaW50Ijo2MH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH19LCJiYWciOlt7InVpZCI6Im53X214bGtmb2VnXzEzX2FrMWIiLCJzbG90IjoiaGVhZCIsInF1YWxpdHkiOiJlcGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjEsInByZWZpeCI6IuaWree9qiIsInN0YXRzIjp7InBkZWYiOjQ5LCJtZGVmIjo4NSwiaW50Ijo2Niwic3RyIjozMH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xNF9wZGo4Iiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6MiwicHJlZml4Ijoi5aSp56m5Iiwic3RhdHMiOnsiY3JpdCI6MC4xODc2LCJjcml0RG1nIjowLjI3MDksImNhc3RTcGQiOjAuMzY1MTk5OTk5OTk5OTk5OTcsImRtZ1BjdCI6MC4xMjQ4LCJzdHIiOjI4fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzE1X2kyb3AiLCJzbG90IjoiZmVldCIsInF1YWxpdHkiOiJpbW1vcnRhbCIsImlsdmwiOjQ1LCJlbmhhbmNlIjozLCJwcmVmaXgiOiLmnKrlpK4iLCJzdGF0cyI6eyJtb3ZlU3BkIjowLjM1ODksInBkZWYiOjE0MCwibWRlZiI6MTU5LCJhc3BkIjowLjE1MTQsImNyaXQiOjAuMDM5NX0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xNl8yZmUyIiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJlcGljIiwiaWx2bCI6NDUsImVuaGFuY2UiOjQsInByZWZpeCI6IueEmuWfjiIsInN0YXRzIjp7ImNyaXQiOjAuMTk0OCwiY3JpdERtZyI6MC4yMjQ0LCJjYXN0U3BkIjowLjExODQsImludCI6NDIsImRtZ1BjdCI6MC4xMjY2fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzE3X3ZmdTgiLCJzbG90IjoiYWNjZXNzb3J5IiwicXVhbGl0eSI6Im15dGhpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjo1LCJwcmVmaXgiOiLnpZ7pk7giLCJzdGF0cyI6eyJjcml0IjowLjIwOTYsImNyaXREbWciOjAuODMwMiwiY2FzdFNwZCI6MC4zNjE3LCJpbnQiOjU2fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzE4XzFqZmMiLCJzbG90IjoiYWNjZXNzb3J5IiwicXVhbGl0eSI6ImltbW9ydGFsIiwiaWx2bCI6NDUsImVuaGFuY2UiOjYsInByZWZpeCI6IuawuOaBkiIsInN0YXRzIjp7ImNyaXQiOjAuMjEyMSwiY3JpdERtZyI6MC45Nzg4MDAwMDAwMDAwMDAxLCJjYXN0U3BkIjowLjQ4MDksImludCI6NzYsInN0ciI6NjV9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMTlfcXBraSIsInNsb3QiOiJ3ZWFwb24iLCJxdWFsaXR5IjoiZXBpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjo3LCJwcmVmaXgiOiLotaTpnIQiLCJzdGF0cyI6eyJhdGsiOjE2NCwic3RyIjo2MywiYXNwZCI6MC4wODIsImNyaXQiOjAuMDM1NH0sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xYV9xZDdzIiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJteXRoaWMiLCJpbHZsIjo0NSwiZW5oYW5jZSI6OCwicHJlZml4Ijoi6buE5piPIiwic3RhdHMiOnsiY3JpdCI6MC4yNDcxMDAwMDAwMDAwMDAwMSwiY3JpdERtZyI6MC4yODEzLCJjYXN0U3BkIjowLjMzMDIsImRtZ1BjdCI6MC4xMjcsImludCI6MzB9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2ODB9LHsidWlkIjoibndfbXhsa2ZvZWdfMWJfdGxvbyIsInNsb3QiOiJ3ZWFwb24iLCJxdWFsaXR5IjoiaW1tb3J0YWwiLCJpbHZsIjo0NSwiZW5oYW5jZSI6OSwicHJlZml4Ijoi5rC45oGSIiwic3RhdHMiOnsiYXRrIjozMDgsInN0ciI6MTMxLCJpbnQiOjgxLCJjcml0IjowLjEyMjcsImFzcGQiOjAuMTAyNywiY3JpdERtZyI6MC4zNzI4fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzFjX2lnbTciLCJzbG90IjoiaGFuZHMiLCJxdWFsaXR5IjoiZXBpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoxLCJwcmVmaXgiOiLotaTpnIQiLCJzdGF0cyI6eyJhc3BkIjowLjMxMSwiY3JpdCI6MC4xNDE5LCJzdHIiOjI4LCJpbnQiOjI5fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfSx7InVpZCI6Im53X214bGtmb2VnXzFkX3BrbXUiLCJzbG90IjoiYWNjZXNzb3J5IiwicXVhbGl0eSI6Im15dGhpYyIsImlsdmwiOjQ1LCJlbmhhbmNlIjoyLCJwcmVmaXgiOiLlpKnnqbkiLCJzdGF0cyI6eyJjcml0IjowLjI0NTksImNyaXREbWciOjAuNDM0MSwiY2FzdFNwZCI6MC4zNjA4LCJpbnQiOjU5LCJkbWdQY3QiOjAuMTc5M30sImNyZWF0ZWRBdCI6MTc5NzE0OTU0MDY4MH0seyJ1aWQiOiJud19teGxrZm9lZ18xZV96NGp1Iiwic2xvdCI6ImFjY2Vzc29yeSIsInF1YWxpdHkiOiJpbW1vcnRhbCIsImlsdmwiOjQ1LCJlbmhhbmNlIjozLCJwcmVmaXgiOiLmsLjmgZIiLCJzdGF0cyI6eyJjcml0IjowLjE3NzQsImNyaXREbWciOjEuMTY2MzAwMDAwMDAwMDAwMSwiY2FzdFNwZCI6MC4zMzQyLCJpbnQiOjMzLCJkbWdQY3QiOjAuMTk5fSwiY3JlYXRlZEF0IjoxNzk3MTQ5NTQwNjgwfV0sInByb2dyZXNzIjp7ImQxQ2xlYXJzIjoxMiwicmlmdENsZWFycyI6OCwibWF4VGllclVubG9ja2VkIjoxMCwiaGlnaGVzdFRpZXJDbGVhcmVkIjoxMH0sInJlY29yZHMiOnsicnVucyI6NDAsImNsZWFycyI6MjgsImJvc3NLaWxscyI6MjgsImtpbGxzIjo2MDAsInBsYXlUaW1lTXMiOjM2MDAwMDAsImQxQmVzdE1zIjo0MjAwMCwiYmVzdFRpbWVzIjp7InJpZnRfMSI6NjEwMDAsInJpZnRfNSI6ODgwMDAsInJpZnRfMTAiOjEzMjAwMH19LCJzZXR0aW5ncyI6eyJzZngiOnRydWUsIm11c2ljIjp0cnVlLCJkYW1hZ2VOdW1iZXJzIjp0cnVlLCJhdXRvU2FsdmFnZSI6ZmFsc2UsInRvdWNoQ29udHJvbHMiOnRydWV9LCJjcmVhdGVkQXQiOjE3OTcxNDk1NDA2NzksInVwZGF0ZWRBdCI6MTc5NzE0OTU0MDY3OX0=');
+
+document.getElementById('apply').addEventListener('click', () => {
+  try {
+    const data = decodeURIComponent(escape(RAW));
+    localStorage.setItem(SAVE_KEY, data);
+    const st = document.getElementById('status');
+    st.hidden = false;
+    st.textContent = '已写入，正在进入游戏…';
+    setTimeout(() => location.href = './', 500);
+  } catch (err) {
+    const st = document.getElementById('status');
+    st.hidden = false;
+    st.textContent = '写入失败：' + err.message + '（可以改用下面的复制文本方式）';
+  }
+});
+
+document.getElementById('copy').addEventListener('click', () => {
+  const area = document.getElementById('txt');
+  area.select();
+  area.setSelectionRange(0, 99999);
+  const done = () => { const b = document.getElementById('copy'); b.textContent = '已复制'; setTimeout(() => b.textContent = '复制存档文本', 1500); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(area.value).then(done).catch(() => { document.execCommand('copy'); done(); });
+  else { document.execCommand('copy'); done(); }
+});
+</script>
+</body>
+</html>
